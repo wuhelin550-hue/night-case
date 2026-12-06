@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>科创室失窃夜 · 单人侦探剧本杀</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#0b0e14;
+  --bg2:#111722;
+  --paper:#f3ecdd;
+  --ink:#1c1a17;
+  --amber:#e0a459;
+  --amber-dim:#8a6535;
+  --line:rgba(224,164,89,.22);
+  --txt:#d8d3c8;
+  --muted:#8c8579;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #1b2231 0%, transparent 60%),
+    radial-gradient(800px 500px at 90% 110%, #1a1610 0%, transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:300;
+  overflow:hidden;
+}
+.serif{font-family:"Noto Serif SC",Georgia,"Songti SC",serif}
+
+/* ============ 封面 ============ */
+#cover{
+  height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:34px 26px calc(26px + env(safe-area-inset-bottom));
+  position:relative;overflow-y:auto;
+}
+.tag{
+  display:inline-block;font-size:11px;letter-spacing:.34em;color:var(--amber);
+  border:1px solid var(--line);padding:5px 11px 5px 14px;border-radius:2px;margin-bottom:22px;
+}
+#cover h1{
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:42px;line-height:1.15;
+  margin:0 0 6px;color:#f6efe2;letter-spacing:.02em;
+}
+#cover h1 em{font-style:normal;color:var(--amber)}
+.sub{font-size:12px;color:var(--muted);letter-spacing:.22em;margin-bottom:26px}
+.brief{
+  border-left:2px solid var(--amber-dim);padding:2px 0 2px 15px;margin:0 0 22px;
+  font-size:14px;line-height:1.95;color:#b8b2a6;
+}
+.brief b{color:#e8e0d2;font-weight:500}
+.meta{display:flex;gap:22px;font-size:11px;color:var(--muted);margin-bottom:30px;letter-spacing:.1em}
+.meta span b{display:block;color:var(--amber);font-size:17px;font-family:"Noto Serif SC",serif;margin-bottom:2px;font-weight:700}
+.btn{
+  display:block;width:100%;border:none;cursor:pointer;font-family:inherit;
+  padding:16px;border-radius:4px;font-size:15px;letter-spacing:.14em;font-weight:500;
+  background:linear-gradient(180deg,#e8ae66,#c98a42);color:#1a1206;
+  box-shadow:0 10px 30px -12px rgba(224,164,89,.75);
+  transition:transform .12s ease,filter .12s;
+}
+.btn:active{transform:scale(.985);filter:brightness(.95)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--amber);box-shadow:none;margin-top:10px}
+.hint{text-align:center;font-size:11px;color:#6b655b;margin-top:16px;line-height:1.8}
+
+/* ============ 游戏界面 ============ */
+#game{height:100dvh;display:none;flex-direction:column}
+#game.on{display:flex}
+.topbar{
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(11,14,20,.92);backdrop-filter:blur(12px);z-index:5;
+}
+.topbar .ttl{font-family:"Noto Serif SC",serif;font-size:14px;color:#efe7d8;letter-spacing:.05em;flex:1}
+.counter{display:flex;gap:10px;font-size:10px;color:var(--muted);letter-spacing:.06em}
+.counter i{font-style:normal;color:var(--amber);font-weight:500;font-size:12px}
+.reset{
+  border:1px solid rgba(255,255,255,.12);background:none;color:#8c8579;
+  font-size:11px;padding:5px 9px;border-radius:3px;cursor:pointer;font-family:inherit;
+}
+
+#stream{
+  flex:1;overflow-y:auto;padding:18px 16px 26px;scroll-behavior:smooth;
+}
+#stream::-webkit-scrollbar{width:0}
+
+.m{display:flex;gap:10px;margin-bottom:16px;animation:up .28s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.m .av{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif;font-size:13px;font-weight:700;
+  background:#1d2430;color:var(--amber);border:1px solid var(--line);
+}
+.m .bd{max-width:calc(100% - 44px)}
+.m .nm{font-size:10px;letter-spacing:.16em;color:var(--muted);margin-bottom:5px}
+.m .tx{
+  background:#141a24;border:1px solid rgba(255,255,255,.05);
+  padding:11px 13px;border-radius:2px 10px 10px 10px;
+  font-size:14px;line-height:1.85;color:#ded8cc;white-space:pre-wrap;
+}
+.m.me{flex-direction:row-reverse}
+.m.me .bd{max-width:82%}
+.m.me .nm{text-align:right}
+.m.me .tx{
+  background:rgba(224,164,89,.1);border-color:rgba(224,164,89,.28);
+  border-radius:10px 2px 10px 10px;color:#f0dcc0;
+}
+.m.sys{display:block;text-align:center;margin:22px 8px}
+.m.sys .tx{
+  display:inline-block;background:none;border:none;border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);padding:10px 6px;border-radius:0;
+  font-size:12.5px;line-height:1.9;color:#9a9285;letter-spacing:.02em;white-space:pre-wrap;
+}
+.m.sys .tx b{color:var(--amber);font-weight:500}
+.clue{
+  display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  font-size:11px;letter-spacing:.1em;color:#f0c88c;
+  border:1px dashed rgba(224,164,89,.45);padding:5px 9px;border-radius:3px;
+  background:rgba(224,164,89,.06);
+}
+.clue::before{content:"◆";font-size:8px}
+
+/* ============ 操作栏 ============ */
+.actions{
+  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(255,255,255,.07);
+  background:rgba(11,14,20,.96);backdrop-filter:blur(12px);
+}
+.actions button{
+  flex:1;padding:13px 6px;border-radius:4px;cursor:pointer;font-family:inherit;
+  font-size:13px;letter-spacing:.1em;font-weight:500;
+  background:#161d28;color:#cfc7b8;border:1px solid rgba(255,255,255,.08);
+  transition:filter .15s;
+}
+.actions button:active{filter:brightness(1.4)}
+.actions button.primary{background:linear-gradient(180deg,#e8ae66,#c98a42);color:#1a1206;border-color:transparent}
+.actions button:disabled{opacity:.35}
+
+/* ============ 抽屉 ============ */
+.mask{
+  position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;
+}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:21;
+  background:var(--bg2);border-top:1px solid var(--line);
+  border-radius:14px 14px 0 0;max-height:78dvh;overflow-y:auto;
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+}
+.sheet.on{transform:none}
+.sheet h3{
+  margin:2px 0 14px;font-family:"Noto Serif SC",serif;font-size:15px;
+  color:#efe7d8;font-weight:700;letter-spacing:.05em;display:flex;justify-content:space-between;align-items:center;
+}
+.sheet h3 small{font-family:"Noto Sans SC",sans-serif;font-size:11px;color:var(--muted);font-weight:300;letter-spacing:0}
+.opt{
+  display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+  background:#141a24;border:1px solid rgba(255,255,255,.06);border-radius:5px;
+  padding:12px 13px;margin-bottom:8px;color:#d4cec2;font-size:13.5px;line-height:1.6;
+}
+.opt:active{background:#1b2230}
+.opt .k{display:block;font-size:10px;letter-spacing:.14em;color:var(--amber);margin-bottom:3px}
+.opt .d{display:block;font-size:11.5px;color:#8c8579;margin-top:4px;line-height:1.7}
+.opt.done{opacity:.42}
+.opt.done .k::after{content:" · 已问过";color:#6b655b;letter-spacing:0}
+.opt.warn{border-color:rgba(224,164,89,.4)}
+.back{
+  background:none;border:none;color:var(--muted);font-family:inherit;font-size:12px;
+  padding:6px 0;cursor:pointer;margin-bottom:6px;letter-spacing:.08em;
+}
+
+/* ============ 结案 ============ */
+#end{
+  position:fixed;inset:0;z-index:40;display:none;overflow-y:auto;
+  background:linear-gradient(180deg,#0b0e14,#0e1319 40%,#151009);
+  padding:calc(40px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
+}
+#end.on{display:block}
+#end .seal{
+  font-family:"Noto Serif SC",serif;font-size:11px;letter-spacing:.4em;color:var(--amber);
+  border:1px solid var(--amber-dim);display:inline-block;padding:6px 12px;margin-bottom:20px;
+}
+#end h2{
+  font-family:"Noto Serif SC",serif;font-size:29px;line-height:1.35;margin:0 0 14px;color:#f6efe2;
+}
+#end .body{font-size:14px;line-height:2;color:#b8b2a6;margin-bottom:24px}
+#end .body b{color:#f0c88c;font-weight:500}
+#end .body p{margin:0 0 14px}
+.facts{border-left:2px solid var(--amber-dim);padding-left:14px;margin:20px 0}
+.facts div{font-size:12.5px;line-height:1.95;color:#9a9285;margin-bottom:6px}
+.facts div i{font-style:normal;color:#e8e0d2}
+.score{
+  display:flex;gap:18px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
+  padding:16px 0;margin:22px 0;
+}
+.score div{flex:1;font-size:10px;letter-spacing:.15em;color:var(--muted)}
+.score div b{display:block;font-family:"Noto Serif SC",serif;font-size:22px;color:var(--amber);font-weight:700;margin-bottom:4px;letter-spacing:0}
+</style>
+</head>
+<body>
+
+<!-- ================= 封面 ================= -->
+<section id="cover">
+  <div class="tag">单人侦探剧本杀</div>
+  <h1>科创室<em>失窃</em>夜</h1>
+  <div class="sub">明澜学院 · 10月17日 · B栋302</div>
+
+  <div class="brief">
+    挑战杯参赛队的答辩电脑，昨晚锁在科创活动室的铁皮柜里被偷了。<br>
+    今天 <b>9:00</b> 就要答辩，电脑里是两千份调研数据、答辩终稿，还有一本 <b>经费账目</b>。<br>
+    五个人昨晚都在这栋楼里。你是受辅导员委托进来的学生侦探——<br>
+    天亮之前，把人和电脑都找出来。
+  </div>
+
+  <div class="meta">
+    <span><b>5</b>相关人员</span>
+    <span><b>6</b>可查证据</span>
+    <span><b>10-15</b>轮可结案</span>
+  </div>
+
+  <button class="btn" onclick="start()">进 入 现 场</button>
+  <div class="hint">审问要问对地方，证据要在对的人面前拿出来。</div>
+</section>
+
+<!-- ================= 游戏 ================= -->
+<section id="game">
+  <div class="topbar">
+    <div class="ttl serif">科创室失窃夜</div>
+    <div class="counter">线索 <i id="cN">0</i>/6　·　第 <i id="tN">0</i> 轮</div>
+    <button class="reset" onclick="restart()">重开</button>
+  </div>
+  <div id="stream"></div>
+  <div class="actions">
+    <button id="btnAsk" onclick="openAsk()">审 问</button>
+    <button id="btnEvi" onclick="openEvidence()">出 示 证 据</button>
+    <button id="btnEnd" class="primary" onclick="openEnd()">结 案</button>
+  </div>
+</section>
+
+<!-- ================= 抽屉 ================= -->
+<div class="mask" id="mask" onclick="closeSheets()"></div>
+
+<div class="sheet" id="sheetAsk">
+  <h3><span id="askTitle">选择要审问的人</span><small id="askSub">问到点子上才有用</small></h3>
+  <button class="back" id="askBack" style="display:none" onclick="renderAskRoot()">← 换一个人</button>
+  <div id="askBody"></div>
+</div>
+
+<div class="sheet" id="sheetEvi">
+  <h3><span id="eviTitle">选择要出示的证据</span><small id="eviSub">摆到谁面前很关键</small></h3>
+  <button class="back" id="eviBack" style="display:none" onclick="renderEviRoot()">← 换一份证据</button>
+  <div id="eviBody"></div>
+</div>
+
+<div class="sheet" id="sheetEnd">
+  <h3><span>指认凶手</span><small>选错会有后果</small></h3>
+  <div id="endBody"></div>
+</div>
+
+<!-- ================= 结局 ================= -->
+<div id="end">
+  <div class="seal" id="endSeal">结案报告</div>
+  <h2 id="endTitle"></h2>
+  <div class="body" id="endText"></div>
+  <div class="score">
+    <div><b id="sTurn">0</b>调查轮次</div>
+    <div><b id="sClue">0</b>掌握线索</div>
+    <div><b id="sGr">0</b>评级</div>
+  </div>
+  <button class="btn" onclick="restart()">再 玩 一 次</button>
+</div>
+
+<script>
+/* =========================================================
+   数据层
+========================================================= */
+const CHARS = {
+  lin:  {name:"林舟",  tag:"参赛队员",  init:"林", color:"#5b7fa6"},
+  su:   {name:"苏晚",  tag:"参赛队员",  init:"苏", color:"#a6788f"},
+  zhou: {name:"周野",  tag:"值班干事",  init:"周", color:"#6f9a72"},
+  wang: {name:"王阿姨",tag:"当晚保洁",  init:"王", color:"#8d8574"},
+  chen: {name:"陈默",  tag:"生活委员",  init:"陈", color:"#a0743f"}
+};
+
+/* 证据库 */
+const EVID = {
+  keylog:{ name:"钥匙借用登记本", desc:"10/15 陈默借过活动室钥匙，归还栏空着；10/17 20:00 张瑶锁柜后把钥匙交给周野。",
+           txt:"那是一本牛皮纸封面的登记本，最近三条是这样的——\n10/15 21:10　陈默　借活动室钥匙　（归还栏，空白）\n10/17 20:00　张瑶　交钥匙　周野\n10/17 23:10　周野　锁门\n归还那一栏空着，很扎眼。" },
+  cctv:{ name:"侧门监控截图", desc:"22:40 一个人影抱着方形物件从 B 栋侧门离开，身形偏瘦高，深色外套。",
+         txt:"监控是侧门那台老机器，画质糊。22:40:17，一个人从侧门出来，怀里抱着个方方正正的东西，大概有笔记本大小，走得很快。\n身形偏瘦、偏高，深色外套，看不清脸。" },
+  library:{ name:"图书馆签到", desc:"林舟 21:00 签到，闭馆签退，同去同学三人。",
+            txt:"三楼自习室的签到表。\n21:00　林舟　签到\n22:20　（管理员巡场签字）\n23:00　林舟　签退\n同一栏里还有另外三个名字，时间差不多。" },
+  receipt:{ name:"夜宵店支付记录", desc:"周野 21:52 在东门夜市付款 18 元。",
+            txt:"手机上的支付记录，21:52，东门夜市「老陈烧烤」，18 元。\n付款时间和他说的离岗时间对得上。" },
+  debt:{ name:"催款推送截图", desc:"陈默手机上：借款 3000 元，已逾期，最后一条写着「今晚之前」。",
+         txt:"苏晚手机里那张照片拍得很清楚，是陈默桌上的手机屏幕——\n「您有一笔 3000 元借款已逾期，请于今晚之前处理」\n下面还有一条：「再不还就联系你学校」。" },
+  usb:{ name:"门口的 U 盘", desc:"王阿姨在 B302 门口捡到，里面是答辩数据副本和一份被改过的账目表。",
+        txt:"U 盘插上电脑，两个文件。\n一个是「答辩终稿_最终版.pptx」，时间戳 22:31。\n另一个是「账目.xlsx」——打开来，三千元那几行被删得干干净净，修改时间 22:33。\n这是有人要毁掉的东西。" }
+};
+
+/* 审问话题 */
+const TOPICS = {
+  lin:[
+    {k:"案发那晚你在哪", id:"lin_alibi", a:"我 21 点就在图书馆三楼自习，一直待到闭馆。同去的还有三个同学，签到表在门口桌上，你可以去查。我真没进过 B 栋。"},
+    {k:"你怎么看陈默", id:"lin_chen", a:"他最近不太对。总躲着看手机，有次我问他，他说要给家里打钱。还说了句「等答辩完就轻松了」，我当时没往心里去。"},
+    {k:"钥匙和经费谁管", id:"lin_key", a:"钥匙在周野抽屉里，我没碰过。经费是陈默管，我只听说账上少了三千，具体不知道。"}
+  ],
+  su:[
+    {k:"案发那晚你在哪", id:"su_alibi", a:"20:40 我送材料去 B302，21:00 走的。之后在食堂二楼跟两个同学吃夜宵，坐到 22 点。她们能给我作证。"},
+    {k:"队里对你有意见吗", id:"su_rumor", a:"有人说我想搞砸答辩、好抢队长的位置。我气死了——我图什么？我答辩手的位置是我自己考出来的。"},
+    {k:"你看到什么异常", id:"su_seen", a:"陈默翻经费本那次，手一直在抖。还有他手机老响，屏幕上全是催款的东西，我偷偷拍了一张。", give:"debt"},
+    {k:"钥匙和经费谁管", id:"su_key", a:"钥匙在周野那个抽屉里，登记本放桌上。经费归陈默，队长只负责核对。"}
+  ],
+  zhou:[
+    {k:"钥匙是怎么管的", id:"zhou_key", a:"20:00 张瑶锁完柜把钥匙给我，我挂在工位抽屉里，登记本就在桌上摊着。晚上就我一个人值班。"},
+    {k:"你中途离开过吗", id:"zhou_leave", a:"没有，我一直在。……你别这么看我，我真的在。"},
+    {k:"说实话，你的支付记录", id:"zhou_truth", a:"……行吧，我 21:50 出去买了趟夜宵，23:10 才回来。我承认我离岗了，但我就去了东门，来回二十分钟的路我走了快一小时？我在摊子上坐着吃了。支付记录给你看。", give:"receipt"},
+    {k:"你回来时看到什么", id:"zhou_saw", a:"侧门那边有个黑影，抱着东西往外走。太黑了，我没看清脸。我当时怕担责任，就没敢说。"}
+  ],
+  wang:[
+    {k:"你昨晚在几楼", id:"wang_floor", a:"三层啊，从九点扫到十一点。B302 门口那个垃圾桶我最后收的。"},
+    {k:"垃圾桶里有什么", id:"wang_usb", a:"……有个 U 盘，就搁在桶边上。我以为是谁掉的，捡起来塞工具车里了。后来听说丢了电脑，我怕被怀疑，就没敢拿出来。", give:"usb"},
+    {k:"你看到谁进过 B302", id:"wang_saw", a:"十点多吧，有个男生在门口站着打电话，瘦高个，穿深色外套。我推车过去他就把电话挂了，往楼梯口走。"}
+  ],
+  chen:[
+    {k:"案发那晚你在哪", id:"chen_alibi", a:"我 21:00 就回宿舍复习了。室友都在，可以给我作证。我管的那笔经费好好的，钥匙我也没乱碰。"},
+    {k:"经费账目对得上吗", id:"chen_money", a:"账……都在我这儿，没什么问题。三千块是队里买材料的预付款，还没报销而已。"},
+    {k:"有人看到你在 B302", id:"chen_seen", a:"谁说的？有监控吗？没证据别乱扣帽子。"}
+  ]
+};
+
+/* 陈默对各证据的反应：stage 递增 */
+const CHEN_REACT = {
+  keylog:{ need:1, a:"……登记本？那是 15 号我借钥匙开门拿画板，忘了填归还。就这一次。\n配过一把备用钥匙？我、我是怕哪天锁坏了进不去，才配的。" },
+  cctv:{ need:2, a:"22:40？那个……那个是我。我去 B 栋拿我的背包，落在活动室了。\n监控里我抱的东西？那是我背包，鼓起来而已。" },
+  debt:{ need:3, a:"……你们连这个都查到了。是，我缺钱，我妈住院，我借了三千。\n但我后来凑上了，钱我已经还了！你不能因为我缺钱就说我偷东西。" },
+  usb:{ need:4, a:"（他盯着那个 U 盘看了很久，手开始抖）\n……那个不是我的。\n（沉默十几秒）\n……是我。钥匙是我配的，账是我改的。三千块我还不上了，我想着把电脑拿走，把账删了，就说电脑丢了、数据全没了，谁也查不到。\n我没想到你们会去翻垃圾桶。" }
+};
+
+/* =========================================================
+   状态
+========================================================= */
+let S;
+function resetState(){
+  S = {
+    evidence:{ keylog:true, cctv:true },   // 初始持有两件
+    asked:{},
+    chenStage:0,
+    turns:0,
+    over:false,
+    gotClue:[]
+  };
+}
+
+/* =========================================================
+   渲染工具
+========================================================= */
+const $ = id => document.getElementById(id);
+const stream = $("stream");
+
+function bubble(role, name, text, opt={}){
+  const m = document.createElement("div");
+  if (role === "sys"){
+    m.className = "m sys";
+    m.innerHTML = `<div class="tx">${text}</div>`;
+  } else if (role === "me"){
+    m.className = "m me";
+    m.innerHTML = `<div class="bd"><div class="nm">你</div><div class="tx">${esc(text)}</div></div>`;
+  } else {
+    const c = CHARS[role];
+    m.className = "m";
+    let extra = "";
+    if (opt.clue){
+      extra = `<div class="clue">获得线索 · ${opt.clue}</div>`;
+    }
+    m.innerHTML = `<div class="av" style="color:${c.color};border-color:${c.color}55">${c.init}</div>
+      <div class="bd"><div class="nm">${c.name} · ${c.tag}</div>
+      <div class="tx">${esc(text)}</div>${extra}</div>`;
+  }
+  stream.appendChild(m);
+  requestAnimationFrame(()=>stream.scrollTo({top:stream.scrollHeight,behavior:"smooth"}));
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function updateHUD(){
+  $("cN").textContent = Object.keys(S.evidence).length;
+  $("tN").textContent = S.turns;
+}
+
+function give(id){
+  if (S.evidence[id]) return null;
+  S.evidence[id] = true;
+  updateHUD();
+  return EVID[id].name;
+}
+
+/* =========================================================
+   开局
+========================================================= */
+async function start(){
+  resetState();
+  $("cover").style.display = "none";
+  $("game").classList.add("on");
+  updateHUD();
+  stream.innerHTML = "";
+
+  await delay(150);
+  bubble("sys", "", "<b>10月18日 07:50　B栋三层 B302</b>\n张瑶站在门口，锁开着，柜门开着，柜子空了。");
+  await delay(600);
+  bubble("sys", "", "铁皮柜锁没有被撬的痕迹。门锁也没有。\n有人是<b>拿着钥匙</b>进来的。");
+  await delay(600);
+  bubble("sys", "", "昨晚在楼里出现过的有五个人：\n<b>林舟</b>（队员）　<b>陈默</b>（生活委员，管经费）　<b>苏晚</b>（队员）\n<b>周野</b>（值班干事，管活动室钥匙）　<b>王阿姨</b>（当晚保洁）");
+  await delay(500);
+  bubble("sys", "", "你可以<b>审问</b>任何人，或者把手上的东西<b>出示</b>给他们看。");
+  await delay(300);
+  bubble("sys", "", "手上已经有两样：<b>钥匙借用登记本</b>、<b>侧门监控截图</b>。");
+  $("btnAsk").disabled = false;
+}
+
+function restart(){
+  $("end").classList.remove("on");
+  $("game").classList.remove("on");
+  $("cover").style.display = "flex";
+  closeSheets();
+}
+
+/* =========================================================
+   抽屉控制
+========================================================= */
+function closeSheets(){
+  $("mask").classList.remove("on");
+  $("sheetAsk").classList.remove("on");
+  $("sheetEvi").classList.remove("on");
+  $("sheetEnd").classList.remove("on");
+}
+function openSheet(id){
+  $("mask").classList.add("on");
+  $(id).classList.add("on");
+}
+
+/* =========================================================
+   审问
+========================================================= */
+function openAsk(){
+  if (S.over) return;
+  renderAskRoot();
+  openSheet("sheetAsk");
+}
+
+function renderAskRoot(){
+  $("askTitle").textContent = "选择要审问的人";
+  $("askSub").textContent = "问到点子上才有用";
+  $("askBack").style.display = "none";
+  const body = $("askBody");
+  body.innerHTML = "";
+  Object.keys(CHARS).forEach(k=>{
+    const c = CHARS[k];
+    const total = TOPICS[k].length;
+    const askedN = TOPICS[k].filter(t=>S.asked[t.id]).length;
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k" style="color:${c.color}">${c.name} · ${c.tag}</span>
+      已问 ${askedN}/${total} 个问题${k==="chen" && S.chenStage>0 ? " · 他的口供在松动" : ""}`;
+    b.onclick = ()=> renderAskTopics(k);
+    body.appendChild(b);
+  });
+}
+
+function renderAskTopics(key){
+  const c = CHARS[key];
+  $("askTitle").textContent = "审问 " + c.name;
+  $("askSub").textContent = c.tag;
+  $("askBack").style.display = "block";
+  const body = $("askBody");
+  body.innerHTML = "";
+  TOPICS[key].forEach(t=>{
+    const done = !!S.asked[t.id];
+    const b = document.createElement("button");
+    b.className = "opt" + (done ? " done" : "");
+    b.innerHTML = `<span class="k">${t.k}</span>`;
+    b.onclick = ()=> ask(key, t);
+    body.appendChild(b);
+  });
+}
+
+async function ask(key, t){
+  closeSheets();
+  S.turns++;
+  updateHUD();
+  bubble("me", "", `审问${CHARS[key].name}：${t.k}`);
+  await delay(450);
+  const first = !S.asked[t.id];
+  S.asked[t.id] = true;
+  let text = t.a;
+  let clueName = null;
+  if (first && t.give){
+    clueName = give(t.give);
+  }
+  bubble(key, "", text, clueName ? {clue:clueName} : {});
+  if (key === "chen" && first){
+    // 陈默第一次被问，主持人提示
+    await delay(500);
+  }
+  if (first && t.id === "chen_seen"){
+    await delay(600);
+    bubble("sys", "", "他嘴上硬，眼神却在你的手上打转。\n<b>光靠问是问不出来的，得有东西给他看。</b>");
+  }
+  if (first && t.id === "zhou_leave"){
+    await delay(600);
+    bubble("sys", "", "他在看你的眼睛，又马上移开。\n<b>可以再追一句。</b>");
+  }
+}
+
+/* =========================================================
+   出示证据
+========================================================= */
+function openEvidence(){
+  if (S.over) return;
+  renderEviRoot();
+  openSheet("sheetEvi");
+}
+
+function renderEviRoot(){
+  $("eviTitle").textContent = "选择要出示的证据";
+  $("eviSub").textContent = "摆到谁面前很关键";
+  $("eviBack").style.display = "none";
+  const body = $("eviBody");
+  body.innerHTML = "";
+  const ids = Object.keys(EVID).filter(k=>S.evidence[k]);
+  ids.forEach(id=>{
+    const e = EVID[id];
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k">${e.name}</span>${e.desc}`;
+    b.onclick = ()=> renderEviTargets(id);
+    body.appendChild(b);
+  });
+  if (!ids.length){
+    body.innerHTML = `<div class="opt done">还没有任何证据</div>`;
+  }
+}
+
+function renderEviTargets(eid){
+  $("eviTitle").textContent = "把「" + EVID[eid].name + "」给谁看";
+  $("eviSub").textContent = "选一个对象";
+  $("eviBack").style.display = "block";
+  const body = $("eviBody");
+  body.innerHTML = "";
+  Object.keys(CHARS).forEach(k=>{
+    const c = CHARS[k];
+    const b = document.createElement("button");
+    b.className = "opt" + (k==="chen" ? " warn" : "");
+    b.innerHTML = `<span class="k" style="color:${c.color}">${c.name}</span>${c.tag}`;
+    b.onclick = ()=> present(eid, k);
+    body.appendChild(b);
+  });
+}
+
+async function present(eid, key){
+  closeSheets();
+  S.turns++;
+  updateHUD();
+  bubble("me", "", `出示证据：${EVID[eid].name}　→　${CHARS[key].name}`);
+  await delay(500);
+
+  if (key === "chen"){
+    const r = CHEN_REACT[eid];
+    if (!r){
+      bubble("chen", "", "这跟我有什么关系？");
+      bubble("sys", "", "证据要打在要害上。他怕的不是这些东西本身。");
+      return;
+    }
+    if (r.need <= S.chenStage){
+      bubble("chen", "", "这个你刚才已经给我看过了，我该说的都说了。");
+      return;
+    }
+    if (r.need !== S.chenStage + 1){
+      bubble("chen", "", "……你想说什么？");
+      bubble("sys", "", "还差一层。他心里有更怕的东西没被戳到。");
+      return;
+    }
+    S.chenStage = r.need;
+    bubble("chen", "", r.a);
+    if (S.chenStage >= 4){
+      await delay(700);
+      bubble("sys", "", "<b>他招了。</b>\n22:10 用偷配的钥匙进 B302，22:35 拔走电脑，U 盘慌乱里掉在门口。\n他改账、拿电脑，都是为了让那三千块的窟窿永远查不出来。");
+      await delay(400);
+      bubble("sys", "", "现在可以<b>结案</b>了。");
+      $("btnEnd").textContent = "结 案";
+    } else {
+      await delay(500);
+      bubble("sys", "", "他的口供又松了一层。继续往下压。");
+    }
+    return;
+  }
+
+  /* 其他人对证据的反应 */
+  const RESP = {
+    lin:{ library:"对，就是这个。你看时间，21:00 到 23:00，我一步没离开。", cctv:"这个人比我高一点，你看肩线。我那天穿的是浅色外套。", keylog:"这本我没碰过，我连钥匙长什么样都不知道。", usb:"这个我就不懂了。", receipt:"周野这人挺好的，就是爱偷懒。", debt:"……他真缺钱啊。我当时还以为是家里催他回去。" },
+    su:{ debt:"对，就是这张。我当时手都在抖，觉得他不像缺钱那么简单。", library:"林舟那晚确实在图书馆，我路过三楼看见他在窗边背书。", cctv:"这个背影……不好说，我不敢乱认。", keylog:"15 号他借钥匙？那天我记得活动室是关着的。", usb:"U 盘？这我真没见过。", receipt:"他真去买夜宵了啊，那还好。" },
+    zhou:{ keylog:"对，我的字。23:10 我锁门签的。……中间那段时间我不在，这我认。", receipt:"你看，21:52，我在东门。我当时确实离岗了。", cctv:"就是这个人！我回来的时候看见的就是这个背影。", library:"林舟那小子一晚上都在图书馆，我路过还看见他。", usb:"这 U 盘在我们门口捡的？那……那人肯定在门口待过。", debt:"陈默缺钱？他平时一点都看不出来。" },
+    wang:{ usb:"就是这个 U 盘，我给你拿出来了。", cctv:"这背影有点像那个男生，瘦高个。", keylog:"登记本我看不懂，我就是打扫的。", library:"图书馆我没去过。", receipt:"夜宵摊我知道，东门老陈。", debt:"这小伙子我有印象，总在楼下打电话。" }
+  };
+  const txt = (RESP[key] && RESP[key][eid]) || "……这个我不清楚。";
+  bubble(key, "", txt);
+}
+
+/* =========================================================
+   结案
+========================================================= */
+function openEnd(){
+  if (S.over) return;
+  const body = $("endBody");
+  body.innerHTML = "";
+  Object.keys(CHARS).forEach(k=>{
+    const c = CHARS[k];
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k" style="color:${c.color}">${c.name}</span>${c.tag}`;
+    b.onclick = ()=> judge(k);
+    body.appendChild(b);
+  });
+  openSheet("sheetEnd");
+}
+
+async function judge(key){
+  closeSheets();
+  S.over = true;
+  S.turns++;
+  updateHUD();
+  bubble("me", "", `结案指认：${CHARS[key].name}`);
+  await delay(500);
+
+  if (key !== "chen"){
+    bubble("sys", "", `你把手指向了${CHARS[key].name}。\n对方没说话，只是看着你。\n\n主持人的声音在门口响起：<b>证据呢？</b>\n你手里那些东西，没有一件落在他身上。`);
+    await delay(600);
+    showEnd("false", key);
+    return;
+  }
+
+  if (!S.evidence.usb){
+    bubble("chen", "", "指认我？那你倒是说说，我拿什么装的电脑？证据呢？");
+    bubble("sys", "", "他站得很直，甚至有点想笑。\n你手里没有那个 <b>U 盘</b>——那才是唯一能把他钉死的东西。\n\n他拍拍你的肩，从门口走了出去。");
+    await delay(600);
+    showEnd("insufficient", key);
+    return;
+  }
+
+  if (S.chenStage >= 4){
+    bubble("chen", "", "……是我。");
+    await delay(400);
+    showEnd("perfect", key);
+  } else {
+    bubble("chen", "", "U 盘是我掉的不假。可这能证明什么？我捡到它，怕你们怀疑，才没敢说。");
+    bubble("sys", "", "他还在撑。你手里的东西够把他按在椅子上，但不够让他开口。\n\n不过——张瑶从门外冲进来，把电脑抱在怀里哭的时候，他低下头，肩膀垮了下去。\n\n<b>案子破了，只是他没亲口承认。</b>");
+    await delay(600);
+    showEnd("good", key);
+  }
+}
+
+function showEnd(type, who){
+  const E = $("end");
+  let title, text, gr, seal;
+
+  if (type === "perfect"){
+    seal = "结案 · 完整";
+    title = "真相：他把电脑抱在怀里，走下了侧门的楼梯。";
+    text = `<p>陈默，参赛队生活委员，管着队里那三千块赞助经费。</p>
+      <p>他母亲住院，他瞒着所有人借了钱，账上的窟窿补不上。10月17日晚上，队长要跟他核对账目——他撑不住了。</p>
+      <p>10月15日他借钥匙那次，偷偷配了一把。22:10 他进 B302，22:35 拔走电脑，慌乱里 U 盘掉在门口，被王阿姨捡进了工具车。</p>
+      <p>他要的从来不是电脑，是那本<b>账目</b>。删掉它，三千块就永远查不出来。</p>
+      <div class="facts">
+        <div><i>19:30</i>　张瑶最后用电脑</div>
+        <div><i>20:00</i>　锁柜，钥匙交给周野</div>
+        <div><i>21:50</i>　周野擅自离岗买夜宵</div>
+        <div><i>22:10</i>　陈默用偷配的钥匙进入</div>
+        <div><i>22:35</i>　电脑被拔走，U 盘掉落</div>
+        <div><i>22:40</i>　侧门监控拍到他离开</div>
+        <div><i>22:50</i>　王阿姨捡走 U 盘</div>
+      </div>
+      <p>答辩在九点开始。张瑶抱着电脑跑进教室的时候，屏幕上还亮着「答辩终稿_最终版」。</p>`;
+    gr = "S";
+  } else if (type === "good"){
+    seal = "结案 · 差一步";
+    title = "人对了，话没逼出来。";
+    text = `<p>你指对了人，U 盘也拿在了手里。可陈默从头到尾没松口，你少压了他一层。</p>
+      <p>案子还是破了——电脑在 B 栋侧门的杂物间找到，账目表的修改记录也留在了机器里。他最后是被证据按下去的，不是被自己说出来的。</p>
+      <p>辅导员在走廊上问你：「你怎么确定是他的？」<br>你说：「他怕的东西，和偷的东西不是一回事。」</p>
+      <div class="facts"><div><i>提示</i>　拿到 U 盘之前，先用登记本、监控、催款记录一层层压他，他会自己垮掉。</div></div>`;
+    gr = "A";
+  } else if (type === "insufficient"){
+    seal = "结案 · 证据不足";
+    title = "他走了。电脑也没找回来。";
+    text = `<p>你指认了陈默，可手里没有那个 U 盘——唯一能把他和 B302 钉在一起的东西，还躺在王阿姨的工具车里。</p>
+      <p>九点，答辩开始。张瑶用手机放了个半成品，评委问数据来源，她答不上来。</p>
+      <p>一个月后，那台电脑出现在二手市场。账目表没了，三千块的窟窿也就再没人提。</p>
+      <div class="facts"><div><i>提示</i>　王阿姨那条线很容易被忽略——她对「垃圾桶」这个词最敏感。</div></div>`;
+    gr = "C";
+  } else {
+    seal = "结案 · 指认错误";
+    title = `你指了${CHARS[who].name}。`;
+    text = `<p>对方没有辩解，只是把手里的东西放下，看着你。</p>
+      <p>主持人在门口说：「证据呢？」——你手里那些东西，没有一件落在他身上。</p>
+      <p>案子拖到了下午。电脑最后在侧门杂物间找到，可账目的窟窿已经被补平，谁也说不出那三千块去了哪。</p>
+      <div class="facts"><div><i>提示</i>　五个人的时间线里，只有一个人的「不在场」是别人替他说的。</div></div>`;
+    gr = "D";
+  }
+
+  $("endSeal").textContent = seal;
+  $("endTitle").textContent = title;
+  $("endText").innerHTML = text;
+  $("sTurn").textContent = S.turns;
+  $("sClue").textContent = Object.keys(S.evidence).length + "/6";
+  $("sGr").textContent = gr;
+  E.classList.add("on");
+  E.scrollTop = 0;
+}
+</script>
+</body>
+</html>
